@@ -1,0 +1,168 @@
+/* Crag hero: the painted Hawksbill Crag scene on the home page. */
+
+.crag-root {
+  position: relative;
+  height: 290vh;
+  height: calc(100lvh + 190svh);
+  margin-top: -4rem;
+  background: hsl(var(--paper));
+}
+.crag-root.crag-still { height: auto; }
+
+/* lvh fills the screen when a phone's address bar slides away */
+.crag-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #16233a;
+  color: #efe7d8;
+  container-type: size;
+}
+.crag-still .crag-stage { position: relative; height: 100vh; height: 100svh; }
+
+.crag-scene { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+
+.crag-layer {
+  position: absolute;
+  left: var(--ax, -28px);
+  top: var(--ay, -28px);
+  width: var(--aw, calc(100% + 56px));
+  height: var(--ah, calc(100% + 56px));
+  will-change: transform;
+}
+.crag-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 54% 50%;
+  user-select: none;
+}
+
+.crag-mist { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }
+.crag-mist i {
+  position: absolute; display: block; left: 40cqw; top: 58cqh; width: 80cqw; height: 26cqh; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(190, 200, 225, .2), rgba(190, 200, 225, 0));
+}
+.crag-mist i + i { left: 55cqw; top: 70cqh; width: 60cqw; height: 22cqh; }
+
+/* These two reach past the stage because the shrunken scene shows the art's
+   overhang. This one keeps the cream letters readable over the peach
+   band of sky. */
+.crag-shade {
+  position: absolute; inset: -200px -200cqw; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(12, 20, 38, .5) 200px, rgba(16, 26, 46, .34) calc(200px + 38cqh), rgba(16, 26, 46, 0) calc(200px + 58cqh));
+}
+.crag-vignette {
+  position: absolute; inset: -200px -200cqw; pointer-events: none;
+  background: linear-gradient(to top, rgba(9, 14, 24, .82) 200px, rgba(9, 14, 24, .5) calc(200px + 18cqh), rgba(9, 14, 24, 0) calc(200px + 42cqh));
+}
+
+.crag-glow {
+  position: absolute; width: 30%; aspect-ratio: 1; margin: -15% 0 0 -15%; border-radius: 50%;
+  pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 222, 165, .55), rgba(255, 180, 96, .2) 30%, rgba(255, 160, 80, 0) 74%);
+}
+
+.crag-words {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: calc(100% - (var(--ay, 0px) + var(--ah, 100cqh) * .478));
+  text-align: center;
+  will-change: transform, opacity;
+}
+.crag-eyebrow {
+  margin: 0 0 .5rem;
+  padding: 0 1.25rem;
+  font-size: clamp(.875rem, 1.25cqw, 1.2rem);
+  font-weight: 500;
+  color: rgba(239, 231, 216, .92);
+}
+.crag-title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 340;
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+  font-size: min(14.2cqw, 31cqh);
+  line-height: .98;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+.crag-word { display: inline-block; }
+.crag-word + .crag-word { margin-left: .24em; }
+.crag-ch, .crag-ch > span { display: inline-block; }
+
+.crag-copy {
+  position: absolute;
+  right: max(1.5rem, 4cqw);
+  bottom: calc(100lvh - 100svh + max(1.75rem, 5cqh));
+  width: min(27rem, 40cqw);
+}
+.crag-still .crag-copy { bottom: max(1.75rem, 5cqh); }
+
+.crag-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.crag-hole { fill: hsl(var(--paper)); }
+.crag-outline {
+  fill: none; stroke: #d9822b; stroke-width: 3.5px; vector-effect: non-scaling-stroke;
+  stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+}
+.crag-ping { fill: none; stroke: #ffd9a6; stroke-width: 2.5; }
+
+.crag-panel {
+  position: absolute; left: max(1.5rem, 6cqw); top: calc(50% + 2rem); width: 33cqw; max-width: 30rem;
+  translate: 0 -50%;
+  color: hsl(var(--foreground));
+}
+
+.crag-flat {
+  display: grid; gap: 2.5rem; align-items: center; max-width: 80rem; margin: 0 auto; padding: 4rem 1.25rem;
+  background: hsl(var(--paper));
+}
+.crag-flat svg { width: 100%; height: auto; }
+@media (min-width: 640px) { .crag-flat { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .crag-flat { padding-inline: 2rem; } }
+@media (min-width: 768px) { .crag-flat { grid-template-columns: 1fr 1fr; } .crag-flat svg { order: 2; } }
+
+@media (max-width: 759px) and (orientation: portrait) {
+  .crag-root { height: 250vh; height: calc(100lvh + 150svh); }
+}
+
+@container (max-width: 759px) and (orientation: portrait) {
+  .crag-title { font-size: min(23cqw, 15cqh); line-height: .86; }
+  .crag-word { display: block; }
+  .crag-word + .crag-word { margin-left: 0; }
+  .crag-copy { left: 1.25rem; right: 1.25rem; width: auto; }
+  .crag-panel { left: 1.5rem; right: 1.5rem; width: auto; max-width: none; translate: none; top: var(--panel-top); }
+  .crag-outline { stroke-width: 2.25px; }
+}
+
+/* a phone on its side */
+@container (max-height: 480px) and (orientation: landscape) {
+  .crag-eyebrow { display: none; }
+  .crag-title { font-size: min(13cqw, 27cqh); }
+  .crag-copy { width: 34cqw; }
+  .crag-copy p { font-size: .9375rem; line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crag-ch { animation: crag-rise 1.1s cubic-bezier(.22, .61, .36, 1) both; }
+  .crag-eyebrow { animation: crag-fade 1.2s ease .1s both; }
+  .crag-copy > * { animation: crag-fade 1.2s ease .9s both; }
+  .crag-drift { animation: crag-drift 28s ease-in-out -14s infinite alternate; }
+  .crag-mist i { animation: crag-mist 20s ease-in-out infinite alternate; }
+  .crag-mist i + i { animation-duration: 28s; animation-direction: alternate-reverse; }
+  .crag-glow { animation: crag-breath 3.8s ease-in-out infinite alternate; }
+  .crag-ping { animation: crag-ping 2.4s ease-out infinite; }
+}
+@keyframes crag-rise { from { opacity: 0; transform: translateY(.3em); } to { opacity: 1; transform: none; } }
+@keyframes crag-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes crag-drift { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes crag-mist { from { transform: translateX(-6cqw); } to { transform: translateX(6cqw); } }
+@keyframes crag-breath { from { opacity: .62; } to { opacity: 1; } }
+@keyframes crag-ping { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }

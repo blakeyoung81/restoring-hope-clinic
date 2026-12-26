@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 40 48% 95%;
+    --background: 40 48% 95%;
+    --foreground: 218 45% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 215 41% 35%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 38 30% 84%;
+    --input: 38 30% 84%;
+    --ring: 215 41% 35%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 210 40% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-variant-ligatures: none; /* Manrope turns "501(c)" into a copyright sign */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  
+  :focus-visible {
+    outline: 3px solid #d9822b;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Type */
+.heading-xl,
+.heading-lg,
+.heading-md {
+  @apply font-display font-normal italic;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.heading-xl {
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.heading-lg {
+  font-size: clamp(2.125rem, 5vw, 3.375rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.heading-md {
+  font-size: clamp(1.625rem, 3.4vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.heading-sm {
+  @apply text-xl md:text-2xl font-semibold leading-tight;
+}
+
+.body-lg {
+  @apply text-lg md:text-xl leading-relaxed;
+  text-wrap: pretty;
+}
+
+.body-md {
+  @apply text-base md:text-lg leading-relaxed;
+  text-wrap: pretty;
+}
+
+/* Layout */
+.section-padding {
+  @apply py-16 md:py-20 lg:py-28;
+}
+
+.container-padding {
+  @apply px-5 sm:px-6 lg:px-8;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-base font-semibold leading-tight transition-colors duration-300;
+}
+
+.btn-lantern {
+  @apply btn bg-cream text-night hover:bg-lantern-light;
+}
+
+.btn-ghost {
+  @apply btn border border-cream/50 bg-night/30 text-cream hover:border-cream hover:bg-night/50;
+}
+
+.btn-primary {
+  @apply btn bg-night text-cream hover:bg-blue-700;
+}
+
+/* Cards */
+.professional-card {
+  @apply rounded-2xl border border-gray-200 bg-white/70;
+}
+
+/* Forms: 16px text stops iPhones zooming in on focus */
+input:not([type='checkbox']):not([type='radio']),
+textarea,
+select {
+  @apply min-h-[48px] rounded-lg border border-gray-300 bg-white px-4 py-3 text-base text-gray-900;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  @apply h-5 w-5 flex-shrink-0;
+  accent-color: #34527d;
+}
+
+::selection {
+  background: #ffd9a6;
+  color: #16233a;
+}
+
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+/* Mapbox GL styles */
+.mapboxgl-popup {
+  max-width: 300px;
+}
+
+.mapboxgl-popup-content {
+  @apply rounded-lg shadow-lg;
+}
+
+/* Mobile-friendly popup styles */
+.mobile-friendly-popup .mapboxgl-popup-content {
+  padding: 12px !important;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.mobile-friendly-popup .mapboxgl-popup-close-button {
+  font-size: 18px !important;
+  padding: 4px !important;
+  right: 8px !important;
+  top: 8px !important;
+}
+
+@media (max-width: 640px) {
+  .mapboxgl-popup {
+    max-width: 280px;
+  }
+  
+  .mobile-friendly-popup .mapboxgl-popup-content {
+    padding: 10px !important;
+    font-size: 13px;
+  }
+}
